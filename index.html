@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MITRA ART — Premium Canvases</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="ld-inner">
+      <div class="ld-logo">MITRA ART</div>
+      <div class="ld-track"><div class="ld-fill" id="ldFill"></div></div>
+      <div class="ld-pct" id="ldPct">0%</div>
+    </div>
+  </div>
+ 
+  <!-- CURSOR -->
+  <div id="cursorDot"></div>
+  <div id="cursorRing"></div>
+ 
+  <!-- SEARCH OVERLAY -->
+  <div id="searchOv">
+    <button class="srch-close" onclick="closeSearch()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      ESC
+    </button>
+    <div class="srch-body">
+      <span class="srch-label">SEARCH ARTWORK</span>
+      <input id="srchInput" type="text" placeholder="Type artwork name..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="srchResults"></div>
+    </div>
+  </div>
+ 
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nb-left">
+      <a class="nb-a" href="#gallery">Gallery</a>
+      <a class="nb-a" href="#about">About</a>
+      <a class="nb-a" href="#contact">Contact</a>
+    </div>
+    <div class="nb-brand">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+        <rect x="1" y="1" width="26" height="26" stroke="white" stroke-width="1.2"/>
+        <line x1="1" y1="14" x2="27" y2="14" stroke="white" stroke-width="0.7"/>
+        <line x1="14" y1="1" x2="14" y2="27" stroke="white" stroke-width="0.7"/>
+        <circle cx="14" cy="14" r="4" stroke="white" stroke-width="0.9" fill="none"/>
+      </svg>
+      <span>MITRA ART</span>
+    </div>
+    <div class="nb-right">
+      <button class="nb-ic" onclick="openSearch()" title="Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nb-ic" onclick="openWish()" title="Wishlist">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="nb-badge" id="wishBadge">0</span>
+      </button>
+      <button class="nb-ic" onclick="openCart()" title="Cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="nb-badge" id="cartBadge">0</span>
+      </button>
+      <button id="loginBtn" onclick="handleAuthBtn()">LOGIN</button>
+    </div>
+  </nav>
+ 
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-noise"></div>
+    <div class="hero-left">
+      <p class="h-eyebrow reveal">PREMIUM ART COLLECTION · EST. 2024</p>
+      <h1 class="h-title">
+        <em class="reveal d1">Where</em>
+        <span class="reveal d2">ART</span>
+        <em class="reveal d3">meets</em>
+        <span class="reveal d4">SOUL.</span>
+      </h1>
+      <p class="h-sub reveal d5">Handcrafted premium canvases by Meghraj Mitra — curated for those who see the world differently.</p>
+      <div class="h-ctas reveal d6">
+        <button class="btn-solid" onclick="goto('gallery')">EXPLORE GALLERY</button>
+        <button class="btn-ghost" onclick="goto('about')">OUR STORY ↓</button>
+      </div>
+      <div class="h-stats reveal d7">
+        <div class="hs"><span class="hs-num" data-target="850" data-sfx="+">0</span><span>Clients</span></div>
+        <div class="hs-sep"></div>
+        <div class="hs"><span class="hs-num" data-target="2400" data-sfx="+">0</span><span>Sales</span></div>
+        <div class="hs-sep"></div>
+        <div class="hs"><span class="hs-num" data-target="4.9" data-sfx="★">0</span><span>Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-right reveal d2">
+      <div class="hero-frame">
+        <img id="heroImg" src="https://images.unsplash.com/photo-1541367777708-7905fe3296c0?w=900&auto=format&fit=crop" alt="Featured Artwork">
+        <div class="hero-frame-tag">
+          <span>FOREST CANVAS</span>
+          <span>₹ 799</span>
+        </div>
+        <div class="hero-frame-corners">
+          <span class="fc tl"></span><span class="fc tr"></span>
+          <span class="fc bl"></span><span class="fc br"></span>
+        </div>
+      </div>
+    </div>
+    <div class="h-scroll-hint">
+      <div class="hsh-bar"></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+ 
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>ORIGINAL ARTWORK</span><span class="mdot">✦</span>
+      <span>PREMIUM CANVAS</span><span class="mdot">✦</span>
+      <span>MITRA ART</span><span class="mdot">✦</span>
+      <span>HAND CRAFTED</span><span class="mdot">✦</span>
+      <span>LIMITED EDITION</span><span class="mdot">✦</span>
+      <span>ORIGINAL ARTWORK</span><span class="mdot">✦</span>
+      <span>PREMIUM CANVAS</span><span class="mdot">✦</span>
+      <span>MITRA ART</span><span class="mdot">✦</span>
+      <span>HAND CRAFTED</span><span class="mdot">✦</span>
+      <span>LIMITED EDITION</span><span class="mdot">✦</span>
+    </div>
+  </div>
+ 
+  <!-- GALLERY -->
+  <section class="gal-sec" id="gallery">
+    <div class="sec-hd reveal">
+      <p class="sec-tag">THE COLLECTION</p>
+      <h2>Featured <em>Artwork</em></h2>
+    </div>
+    <div class="flt-row reveal">
+      <button class="flt active" data-f="all">ALL</button>
+      <button class="flt" data-f="Nature">NATURE</button>
+      <button class="flt" data-f="Scenic">SCENIC</button>
+      <button class="flt" data-f="Abstract">ABSTRACT</button>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+ 
+  <!-- WHY US -->
+  <section class="why-sec" id="features">
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <span class="why-n">01</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <h3>Original Artwork</h3>
+        <p>Every canvas is uniquely crafted by Meghraj Mitra with passion and precision — no mass production ever.</p>
+      </div>
+      <div class="why-item reveal d1">
+        <span class="why-n">02</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>
+        <h3>Museum Grade</h3>
+        <p>Archival-quality canvas with inks that resist fading for decades. Art meant to outlast generations.</p>
+      </div>
+      <div class="why-item reveal d2">
+        <span class="why-n">03</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <h3>Secure UPI</h3>
+        <p>Verified UPI checkout with instant confirmation and a personal order receipt sent to your email.</p>
+      </div>
+      <div class="why-item reveal d3">
+        <span class="why-n">04</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <h3>Pan-India Delivery</h3>
+        <p>Carefully packaged and shipped across India. Tracked delivery, premium protection, every time.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ABOUT -->
+  <section class="about-sec" id="about">
+    <div class="ab-img-col reveal">
+      <div class="ab-img-wrap">
+        <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=700&auto=format&fit=crop" alt="Artist at work">
+        <div class="ab-img-caption">
+          <span>MEGHRAJ MITRA</span>
+          <span>ARTIST · CREATOR</span>
+        </div>
+      </div>
+    </div>
+    <div class="ab-txt-col reveal">
+      <p class="sec-tag">THE ARTIST</p>
+      <h2>Crafted With <em>Vision</em><br>& Raw Emotion</h2>
+      <p class="ab-p">MITRA ART brings premium luxury canvases and cinematic artistic experiences to life. Every piece is born from emotion — a visual story waiting to live on your wall, demanding attention and commanding silence.</p>
+      <div class="ab-stats">
+        <div><strong data-target="4.9" data-sfx="★">0★</strong><span>Rating</span></div>
+        <div class="as-sep"></div>
+        <div><strong data-target="850" data-sfx="+">0+</strong><span>Clients</span></div>
+        <div class="as-sep"></div>
+        <div><strong data-target="2400" data-sfx="+">0+</strong><span>Sales</span></div>
+        <div class="as-sep"></div>
+        <div><strong>24/7</strong><span>Support</span></div>
+      </div>
+      <button class="btn-solid" onclick="goto('gallery')">VIEW COLLECTION</button>
+    </div>
+  </section>
+ 
+  <!-- TESTIMONIALS -->
+  <section class="testi-sec" id="testimonials">
+    <div class="sec-hd reveal">
+      <p class="sec-tag">CLIENT STORIES</p>
+      <h2>Voices of <em>Collectors</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p>"The Forest Canvas completely transformed my living room. The quality is outstanding — you can feel the care in every detail."</p>
+        <div class="t-author">
+          <div class="t-av">PS</div>
+          <div><strong>Priya Sharma</strong><span>Mumbai</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal d1">
+        <div class="t-stars">★★★★★</div>
+        <p>"Ordered the Sunset Canvas as a gift. The recipient couldn't believe it was handmade. Absolutely cinematic work — exceeded all expectations."</p>
+        <div class="t-author">
+          <div class="t-av">AM</div>
+          <div><strong>Arjun Mehta</strong><span>New Delhi</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="t-stars">★★★★★</div>
+        <p>"Premium packaging, fast delivery, and the Ocean Canvas looks exactly as shown. Already ordered my second piece from Mitra Art!"</p>
+        <div class="t-author">
+          <div class="t-av">NJ</div>
+          <div><strong>Neha Joshi</strong><span>Bangalore</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- NEWSLETTER -->
+  <section class="nl-sec reveal">
+    <div class="nl-inner">
+      <p class="sec-tag">STAY UPDATED</p>
+      <h2>New <em>Drops</em><br>to Your Inbox</h2>
+      <p>Be first to know about new artworks, exclusive offers, and behind-the-scenes creation stories.</p>
+      <div class="nl-row">
+        <input id="nlEmail" type="email" placeholder="your@email.com">
+        <button onclick="subNL()">SUBSCRIBE</button>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- CONTACT -->
+  <section class="contact-sec" id="contact">
+    <div class="sec-hd reveal">
+      <p class="sec-tag">GET IN TOUCH</p>
+      <h2>Contact <em>Mitra Art</em></h2>
+    </div>
+    <div class="contact-grid">
+      <a class="cc reveal" href="mailto:meghrajmitra20122011@gmail.com">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <strong>Email</strong>
+        <span>meghrajmitra20122011@gmail.com</span>
+      </a>
+      <a class="cc reveal d1" href="tel:+919876543210">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <strong>Phone</strong>
+        <span>+91 98765 43210</span>
+      </a>
+      <a class="cc reveal d2" href="https://instagram.com/mitraart" target="_blank">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <strong>Instagram</strong>
+        <span>@mitraart</span>
+      </a>
+    </div>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+          <rect x="1" y="1" width="26" height="26" stroke="white" stroke-width="1.2"/>
+          <line x1="1" y1="14" x2="27" y2="14" stroke="white" stroke-width="0.7"/>
+          <line x1="14" y1="1" x2="14" y2="27" stroke="white" stroke-width="0.7"/>
+          <circle cx="14" cy="14" r="4" stroke="white" stroke-width="0.9" fill="none"/>
+        </svg>
+        <span>MITRA ART</span>
+      </div>
+      <div class="ft-nav">
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="#" onclick="handleAuthBtn(); return false;">My Account</a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2024 MITRA ART by Meghraj Mitra. All rights reserved.</span>
+      <span>Crafted with passion in India ♥</span>
+    </div>
+  </footer>
+ 
+  <!-- BACK TO TOP -->
+  <button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+ 
+  <!-- TOAST -->
+  <div id="toast"></div>
+ 
+  <!-- ═══════════ AUTH MODAL ═══════════ -->
+  <div class="ov" id="authOv" onclick="ovClose(event,'authOv')">
+    <div class="modal" id="authModal">
+      <button class="modal-x" onclick="closeAuth()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+ 
+      <div class="step-bar" id="stepBar">
+        <div class="sdot active" id="sd1">1</div>
+        <div class="sline" id="sl1"></div>
+        <div class="sdot" id="sd2">2</div>
+        <div class="sline" id="sl2"></div>
+        <div class="sdot" id="sd3">3</div>
+      </div>
+ 
+      <!-- STEP 1 -->
+      <div id="s1">
+        <div class="mhd">
+          <svg class="mlogo" width="22" height="22" viewBox="0 0 28 28" fill="none"><rect x="1" y="1" width="26" height="26" stroke="white" stroke-width="1.5"/><line x1="1" y1="14" x2="27" y2="14" stroke="white" stroke-width="0.8"/><line x1="14" y1="1" x2="14" y2="27" stroke="white" stroke-width="0.8"/></svg>
+          <h2>Create Account</h2>
+          <p>Step 1 of 3 — Personal Details</p>
+        </div>
+        <div class="field"><label>Full Name</label><input id="rName" type="text" placeholder="Meghraj Mitra"></div>
+        <div class="field"><label>Email Address</label><input id="rEmail" type="email" placeholder="you@example.com"></div>
+        <div class="field">
+          <label>Password</label>
+          <div class="pw-wrap"><input id="rPass" type="password" placeholder="Create a strong password">
+            <button class="pw-eye" type="button" onclick="togglePw('rPass',this)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="btn-solid full" onclick="s1Next()">CONTINUE →</button>
+        <p class="m-note">Already registered? <span onclick="showSignIn()">Sign in here</span></p>
+      </div>
+ 
+      <!-- STEP 2 -->
+      <div id="s2" style="display:none">
+        <div class="mhd">
+          <svg class="mlogo" width="22" height="22" viewBox="0 0 28 28" fill="none"><rect x="1" y="1" width="26" height="26" stroke="white" stroke-width="1.5"/><line x1="1" y1="14" x2="27" y2="14" stroke="white" stroke-width="0.8"/><line x1="14" y1="1" x2="14" y2="27" stroke="white" stroke-width="0.8"/></svg>
+          <h2>Contact & Delivery</h2>
+          <p>Step 2 of 3 — Phone & Address</p>
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <div class="ph-row"><span class="ph-pre">+91</span><input id="rPhone" type="tel" placeholder="98765 43210" maxlength="10"></div>
+        </div>
+        <div class="field"><label>Delivery Address</label><textarea id="rAddr" placeholder="House/Flat No., Street, City, State, PIN Code" rows="3"></textarea></div>
+        <button class="btn-solid full" id="sendOtpBtn" onclick="sendOTP()">SEND OTP TO VERIFY →</button>
+        <p class="m-note">A 6-digit OTP will be generated to verify your phone number</p>
+      </div>
+ 
+      <!-- STEP 3 -->
+      <div id="s3" style="display:none">
+        <div class="mhd">
+          <svg class="mlogo" width="22" height="22" viewBox="0 0 28 28" fill="none"><rect x="1" y="1" width="26" height="26" stroke="white" stroke-width="1.5"/><line x1="1" y1="14" x2="27" y2="14" stroke="white" stroke-width="0.8"/><line x1="14" y1="1" x2="14" y2="27" stroke="white" stroke-width="0.8"/></svg>
+          <h2>Verify OTP</h2>
+          <p>Step 3 of 3 — Phone Verification</p>
+        </div>
+        <div class="phone-sim">
+          <div class="psim-bar">
+            <div class="psim-signal"><i></i><i></i><i></i></div>
+            <span>Messages</span>
+            <span id="psimTime"></span>
+          </div>
+          <div class="psim-body">
+            <div class="psim-from">MITRA ART</div>
+            <div class="psim-bubble">
+              Your MITRA ART verification code is:
+              <span class="psim-code" id="otpDisp">------</span>
+              <br><small>Valid for 5 min. Do not share with anyone.</small>
+            </div>
+          </div>
+        </div>
+        <p class="otp-to" id="otpTo"></p>
+        <div class="otp-row">
+          <input class="otpb" id="ob0" maxlength="1" type="text" inputmode="numeric" oninput="otpNav(0,event)" onkeydown="otpBs(0,event)">
+          <input class="otpb" id="ob1" maxlength="1" type="text" inputmode="numeric" oninput="otpNav(1,event)" onkeydown="otpBs(1,event)">
+          <input class="otpb" id="ob2" maxlength="1" type="text" inputmode="numeric" oninput="otpNav(2,event)" onkeydown="otpBs(2,event)">
+          <input class="otpb" id="ob3" maxlength="1" type="text" inputmode="numeric" oninput="otpNav(3,event)" onkeydown="otpBs(3,event)">
+          <input class="otpb" id="ob4" maxlength="1" type="text" inputmode="numeric" oninput="otpNav(4,event)" onkeydown="otpBs(4,event)">
+          <input class="otpb" id="ob5" maxlength="1" type="text" inputmode="numeric" oninput="otpNav(5,event)" onkeydown="otpBs(5,event)">
+        </div>
+        <button class="btn-solid full" onclick="verifyOTP()">VERIFY & CREATE ACCOUNT</button>
+        <p class="m-note"><span onclick="sendOTP()">Resend OTP</span> &nbsp;·&nbsp; <span onclick="showStep(2)">← Change phone</span></p>
+      </div>
+ 
+      <!-- SIGN IN -->
+      <div id="s0" style="display:none">
+        <div class="mhd">
+          <svg class="mlogo" width="22" height="22" viewBox="0 0 28 28" fill="none"><rect x="1" y="1" width="26" height="26" stroke="white" stroke-width="1.5"/><line x1="1" y1="14" x2="27" y2="14" stroke="white" stroke-width="0.8"/><line x1="14" y1="1" x2="14" y2="27" stroke="white" stroke-width="0.8"/></svg>
+          <h2>Welcome Back</h2>
+          <p>Sign in to your account</p>
+        </div>
+        <div class="field"><label>Email Address</label><input id="siEmail" type="email" placeholder="you@example.com"></div>
+        <div class="field">
+          <label>Password</label>
+          <div class="pw-wrap"><input id="siPass" type="password" placeholder="Your password">
+            <button class="pw-eye" type="button" onclick="togglePw('siPass',this)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="btn-solid full" onclick="doSignIn()">SIGN IN</button>
+        <p class="m-note">New to MITRA ART? <span onclick="showStep(1)">Create account →</span></p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- QUICK VIEW MODAL -->
+  <div class="ov" id="qvOv" onclick="ovClose(event,'qvOv')">
+    <div class="modal qv-modal" id="qvModal">
+      <button class="modal-x" onclick="closeQV()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="qv-img"><img id="qvImg" src="" alt=""></div>
+      <div class="qv-info">
+        <p class="sec-tag" id="qvTag"></p>
+        <h2 id="qvTitle"></h2>
+        <div class="qv-price" id="qvPrice"></div>
+        <p class="qv-desc" id="qvDesc"></p>
+        <div class="qv-meta" id="qvMeta"></div>
+        <div class="qty-ctrl">
+          <button onclick="qvQty(-1)">−</button>
+          <span id="qvQtyVal">1</span>
+          <button onclick="qvQty(+1)">+</button>
+        </div>
+        <div class="qv-btns">
+          <button class="btn-solid" onclick="qvAddCart()">ADD TO CART</button>
+          <button class="btn-ghost" id="qvWishBtn" onclick="qvToggleWish()">♡ WISHLIST</button>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- UPI MODAL -->
+  <div class="ov" id="upiOv" onclick="ovClose(event,'upiOv')">
+    <div class="modal upi-modal" id="upiModal">
+      <button class="modal-x" onclick="closeUPI()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <p class="sec-tag">SECURE CHECKOUT</p>
+      <h2>Complete Payment</h2>
+      <div class="upi-amt">
+        <span>TOTAL AMOUNT</span>
+        <strong>₹<span id="upiAmt">0</span></strong>
+      </div>
+      <div class="upi-qr-frame">
+        <img id="upiQRImg" src="" alt="UPI QR Code">
+      </div>
+      <p class="upi-hint">Scan QR with any UPI app or tap below</p>
+      <div class="upi-apps">
+        <a class="upi-app" id="gpayA" target="_blank">
+          <svg viewBox="0 0 32 32" width="20" fill="none"><circle cx="16" cy="16" r="16" fill="white"/><text x="16" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#111">G</text></svg>GPay
+        </a>
+        <a class="upi-app" id="ppA" target="_blank">
+          <svg viewBox="0 0 32 32" width="20" fill="none"><circle cx="16" cy="16" r="16" fill="white"/><text x="16" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#111">P</text></svg>PhonePe
+        </a>
+        <a class="upi-app" id="ptA" target="_blank">
+          <svg viewBox="0 0 32 32" width="20" fill="none"><circle cx="16" cy="16" r="16" fill="white"/><text x="16" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#111">P</text></svg>Paytm
+        </a>
+      </div>
+      <div class="upi-summary" id="upiSummary"></div>
+      <button class="btn-solid full" onclick="confirmPayment()">✓&nbsp; I'VE COMPLETED PAYMENT</button>
+    </div>
+  </div>
+ 
+  <!-- SUCCESS MODAL -->
+  <div class="ov" id="successOv">
+    <div class="modal success-modal">
+      <div class="success-ico">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="11"/><polyline points="7 12 10.5 15.5 17 9"/></svg>
+      </div>
+      <h2>Order Confirmed!</h2>
+      <p>Your artwork is on its way. Thank you for choosing MITRA ART.</p>
+      <div class="order-id-box">
+        <span>ORDER ID</span>
+        <strong id="orderId"></strong>
+      </div>
+      <p class="m-note">Confirmation sent to <strong id="orderEmail"></strong></p>
+      <button class="btn-solid full" onclick="closeSuccess()">CONTINUE SHOPPING</button>
+    </div>
+  </div>
+ 
+  <!-- CART SIDEBAR -->
+  <div class="sb-ov" id="cartSbOv" onclick="closeCart()"></div>
+  <div class="sidebar" id="cartSb">
+    <div class="sb-hd">
+      <h3>CART <span id="cartQtyTxt"></span></h3>
+      <button onclick="closeCart()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="sb-body" id="cartBody"></div>
+    <div class="sb-ft" id="cartFt">
+      <div class="sb-total"><span>SUBTOTAL</span><strong>₹<span id="cartTotal">0</span></strong></div>
+      <button class="btn-solid full" onclick="checkout()">CHECKOUT →</button>
+      <button class="btn-ghost full" onclick="closeCart()">CONTINUE SHOPPING</button>
+    </div>
+  </div>
+ 
+  <!-- WISHLIST SIDEBAR -->
+  <div class="sb-ov" id="wishSbOv" onclick="closeWish()"></div>
+  <div class="sidebar" id="wishSb">
+    <div class="sb-hd">
+      <h3>WISHLIST <span id="wishQtyTxt"></span></h3>
+      <button onclick="closeWish()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="sb-body" id="wishBody"></div>
+  </div>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
